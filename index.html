@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan Lokal Wisata Indonesia</title>
+  <meta name="description" content="Lima destinasi pilihan Indonesia: Danau Toba, Banda Neira, Wakatobi, Yogyakarta, dan Lombok.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top" id="nav">
+    <div class="container">
+      <a class="navbar-brand" href="#beranda">Panduan Destinasi</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinasi">Destinasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="beranda">
+    <div class="container">
+      <h1>Lima tempat di Indonesia yang layak kamu datangi.</h1>
+      <p class="lead">Dari danau vulkanik di Sumatera sampai terumbu karang di Sulawesi. Cari destinasinya, pilih jenis wisatamu, simpan favoritmu, dan tulis pengalamanmu.</p>
+      <a href="#destinasi" class="btn btn-wisata btn-wisata-gold">Lihat destinasi</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section" id="destinasi">
+      <div class="mb-4">
+        <h2>Destinasi pilihan</h2>
+        <p class="text-muted mb-0" id="info-hasil" aria-live="polite"></p>
+      </div>
+
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+        <div class="cari-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="cari" class="form-control" placeholder="Cari nama destinasi..." autocomplete="off" aria-label="Cari destinasi">
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter jenis wisata">
+          <button class="btn btn-wisata active" data-filter="semua">Semua</button>
+          <button class="btn btn-wisata" data-filter="alam">Alam</button>
+          <button class="btn btn-wisata" data-filter="budaya">Budaya</button>
+          <button class="btn btn-wisata" data-filter="kuliner">Kuliner</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="daftar"></div>
+
+      <div class="text-center py-5 d-none" id="kosong">
+        <p class="h5 mb-3" id="kosongTeks"></p>
+        <button class="btn btn-wisata" id="resetCari">Reset pencarian</button>
+      </div>
+    </section>
+
+    <section class="tentang" id="tentang">
+      <div class="container">
+        <h2>Tentang panduan ini</h2>
+        <p>Panduan ini dibuat untuk membantu memilih tujuan liburan lokal. Tekan tombol hati untuk menyukai destinasi, buka komentar untuk berbagi cerita, dan klik foto untuk melihatnya lebih besar. Suka dan komentarmu tersimpan di browser ini.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">&copy; 2026 Panduan Lokal Wisata Indonesia</div></footer>
+
+  <div class="modal fade" id="modalFoto" tabindex="-1" aria-label="Foto destinasi" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content bg-transparent border-0">
+        <button type="button" class="btn-close btn-close-white ms-auto mb-2" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <img id="fotoBesar" class="img-fluid rounded-4" alt="">
+        <p class="text-white mt-3 mb-0" id="fotoCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalKomentar" tabindex="-1" aria-labelledby="judulKomentar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5" id="judulKomentar">Komentar</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-unstyled" id="daftarKomentar"></ul>
+        </div>
+        <div class="modal-footer d-block">
+          <form id="formKomentar" novalidate>
+            <input type="text" class="form-control mb-2" id="inNama" placeholder="Namamu" maxlength="30" required>
+            <textarea class="form-control mb-2" id="inTeks" rows="2" placeholder="Tulis komentar..." maxlength="300" required></textarea>
+            <div class="invalid-feedback d-block" id="errKomentar"></div>
+            <button type="submit" class="btn btn-wisata btn-wisata-gold w-100">Kirim komentar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
